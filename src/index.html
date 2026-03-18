@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aether Clicker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Background -->
+  <div class="sky">
+    <div class="aether-glow"></div>
+  </div>
+  
+  <!-- Potion effects overlay -->
+  <div id="potion-effects" class="potion-effects"></div>
+
+  <div class="game-container">
+    <!-- Top bar -->
+    <header class="top">
+      <h1>✨ Aether Clicker</h1>
+      <div class="top-stats">
+        <span class="stat">💰 <span id="score">0</span></span>
+        <span class="stat">⭐ Lv.<span id="level">1</span></span>
+        <span class="stat">🔄 <span id="rebirths">0</span></span>
+      </div>
+      <div class="profile-section">
+        <button id="profile-btn" class="profile-btn">
+          <span id="profile-icon" class="profile-icon">😀</span>
+          <span id="profile-name" class="profile-name">Player</span>
+        </button>
+      </div>
+      <button id="theme-toggle" class="theme-toggle">🌙</button>
+    </header>
+
+    <!-- Main grid -->
+    <div class="main-grid">
+      <!-- Left: Click area -->
+      <div class="click-area">
+        <button id="click-button" class="big-click">CLICK</button>
+        <div id="level-notice" class="level-notice"></div>
+        <div id="message" class="message"></div>
+
+        <div class="wave-panel">
+          <div class="wave-header">
+            <span id="wave-title">🌊 Wave 1</span>
+            <span id="wave-timer">--</span>
+          </div>
+          <div class="wave-progress">
+            <div id="wave-progress-fill" class="wave-progress-fill"></div>
+          </div>
+          <div id="wave-progress-text" class="wave-progress-text">0 / 10</div>
+        </div>
+        
+        <!-- Stats panel -->
+        <div class="stats-panel">
+          <h3>📊 Statistics</h3>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-label">Click Power</span>
+              <span id="stat-click-power" class="stat-value">1</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Total Clicks</span>
+              <span id="stat-total-clicks" class="stat-value">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Per Click</span>
+              <span id="stat-ppc" class="stat-value">1</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Per Second</span>
+              <span id="stat-pps" class="stat-value">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Crit Chance</span>
+              <span id="stat-crit" class="stat-value">0%</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Crit Damage</span>
+              <span id="stat-crit-dmg" class="stat-value">3.0x</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Combo</span>
+              <span id="stat-combo" class="stat-value">0 hits</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Global Mult</span>
+              <span id="stat-global-mult" class="stat-value">0%</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Find Rate</span>
+              <span id="stat-find-mult" class="stat-value">1.00x</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Rebirth Mult</span>
+              <span id="stat-rebirth-mult" class="stat-value">1x</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Wave</span>
+              <span id="stat-wave" class="stat-value">1</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Wave Goal</span>
+              <span id="stat-wave-goal" class="stat-value">0/10</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Boss Timer</span>
+              <span id="stat-boss-timer" class="stat-value">--</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Total Earned</span>
+              <span id="stat-total-earned" class="stat-value">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Time Played</span>
+              <span id="stat-time-played" class="stat-value">0:00</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Highest Level</span>
+              <span id="stat-highest-level" class="stat-value">1</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Items Found</span>
+              <span id="stat-items-found" class="stat-value">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Potions Used</span>
+              <span id="stat-potions-used" class="stat-value">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Upgrades</span>
+              <span id="stat-upgrades-bought" class="stat-value">0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Side panel -->
+      <aside class="side">
+        <!-- Tab navigation -->
+        <div class="tab-nav">
+          <button id="tab-btn-upgrades" class="tab-btn active">⬆️ Upgrades</button>
+          <button id="tab-btn-potions" class="tab-btn">🧪 Potions</button>
+          <button id="tab-btn-brewing" class="tab-btn">⚗️ Brewing</button>
+          <button id="tab-btn-inventory" class="tab-btn">🎒 Inventory</button>
+          <button id="tab-btn-leaderboard" class="tab-btn">🏆 Leaderboard</button>
+        </div>
+
+        <!-- Upgrades Tab -->
+        <div id="tab-upgrades" class="tab-content active">
+          <div class="panel">
+            <h3>⬆️ Upgrades</h3>
+            
+            <!-- Click Power -->
+            <div class="item">
+              <div class="item-header">
+                <div class="left">
+                  <strong>👆 Click Power</strong>
+                  <small>+1 per click</small>
+                </div>
+                <div class="right">
+                  <span class="lvl">Lv.<span id="click-lvl">0</span></span>
+                  <span class="cost"><span id="click-cost">10</span></span>
+                </div>
+              </div>
+              <div class="buy-buttons">
+                <button id="buy-click">+1</button>
+                <button id="buy-click-5">+5</button>
+                <button id="buy-click-10">+10</button>
+                <button id="buy-click-25">+25</button>
+                <button id="buy-click-max">MAX</button>
+              </div>
+            </div>
+
+            <!-- Boost -->
+            <div class="item">
+              <div class="item-header">
+                <div class="left">
+                  <strong>🚀 Boost</strong>
+                  <small>+5 per click</small>
+                </div>
+                <div class="right">
+                  <span class="lvl">Lv.<span id="boost-lvl">0</span></span>
+                  <span class="cost"><span id="boost-cost">50</span></span>
+                </div>
+              </div>
+              <div class="buy-buttons">
+                <button id="buy-boost">+1</button>
+                <button id="buy-boost-5">+5</button>
+                <button id="buy-boost-10">+10</button>
+                <button id="buy-boost-25">+25</button>
+                <button id="buy-boost-max">MAX</button>
+              </div>
+            </div>
+
+            <!-- Combo -->
+            <div class="item">
+              <div class="item-header">
+                <div class="left">
+                  <strong>🔥 Combo Master</strong>
+                  <small>+2% combo bonus</small>
+                </div>
+                <div class="right">
+                  <span class="lvl">Lv.<span id="combo-lvl">0</span></span>
+                  <span class="cost"><span id="combo-cost">300</span></span>
+                </div>
+              </div>
+              <div class="buy-buttons">
+                <button id="buy-combo">+1</button>
+                <button id="buy-combo-5">+5</button>
+                <button id="buy-combo-10">+10</button>
+                <button id="buy-combo-25">+25</button>
+                <button id="buy-combo-max">MAX</button>
+              </div>
+            </div>
+
+            <!-- Multiplier -->
+            <div class="item">
+              <div class="item-header">
+                <div class="left">
+                  <strong>✨ Multiplier</strong>
+                  <small>+10% global multiplier</small>
+                </div>
+                <div class="right">
+                  <span class="lvl">Lv.<span id="multiplier-lvl">0</span></span>
+                  <span class="cost"><span id="multiplier-cost">1000</span></span>
+                </div>
+              </div>
+              <div class="buy-buttons">
+                <button id="buy-multiplier">+1</button>
+                <button id="buy-multiplier-5">+5</button>
+                <button id="buy-multiplier-10">+10</button>
+                <button id="buy-multiplier-25">+25</button>
+                <button id="buy-multiplier-max">MAX</button>
+              </div>
+            </div>
+
+            <!-- Crit Chance -->
+            <div class="item">
+              <div class="item-header">
+                <div class="left">
+                  <strong>🎯 Critical Chance</strong>
+                  <small>+5% crit chance</small>
+                </div>
+                <div class="right">
+                  <span class="lvl">Lv.<span id="crit-lvl">0</span></span>
+                  <span class="cost"><span id="crit-cost">200</span></span>
+                </div>
+              </div>
+              <div class="buy-buttons">
+                <button id="buy-crit">+1</button>
+                <button id="buy-crit-5">+5</button>
+                <button id="buy-crit-10">+10</button>
+                <button id="buy-crit-25">+25</button>
+                <button id="buy-crit-max">MAX</button>
+              </div>
+            </div>
+
+            <!-- Crit Damage -->
+            <div class="item">
+              <div class="item-header">
+                <div class="left">
+                  <strong>💥 Critical Damage</strong>
+                  <small>+0.5x crit multiplier</small>
+                </div>
+                <div class="right">
+                  <span class="lvl">Lv.<span id="critDamage-lvl">0</span></span>
+                  <span class="cost"><span id="critDamage-cost">400</span></span>
+                </div>
+              </div>
+              <div class="buy-buttons">
+                <button id="buy-critDamage">+1</button>
+                <button id="buy-critDamage-5">+5</button>
+                <button id="buy-critDamage-10">+10</button>
+                <button id="buy-critDamage-25">+25</button>
+                <button id="buy-critDamage-max">MAX</button>
+              </div>
+            </div>
+
+            <!-- Auto Clicker -->
+            <div class="item">
+              <div class="item-header">
+                <div class="left">
+                  <strong>🤖 Auto Clicker</strong>
+                  <small>+1 per second</small>
+                </div>
+                <div class="right">
+                  <span class="lvl">Lv.<span id="auto-lvl">0</span></span>
+                  <span class="cost"><span id="auto-cost">100</span></span>
+                </div>
+              </div>
+              <div class="buy-buttons">
+                <button id="buy-auto">+1</button>
+                <button id="buy-auto-5">+5</button>
+                <button id="buy-auto-10">+10</button>
+                <button id="buy-auto-25">+25</button>
+                <button id="buy-auto-max">MAX</button>
+              </div>
+            </div>
+
+            <!-- Auto Boost -->
+            <div class="item">
+              <div class="item-header">
+                <div class="left">
+                  <strong>⚡ Auto Boost</strong>
+                  <small>+5 per second</small>
+                </div>
+                <div class="right">
+                  <span class="lvl">Lv.<span id="autoBoost-lvl">0</span></span>
+                  <span class="cost"><span id="autoBoost-cost">750</span></span>
+                </div>
+              </div>
+              <div class="buy-buttons">
+                <button id="buy-autoBoost">+1</button>
+                <button id="buy-autoBoost-5">+5</button>
+                <button id="buy-autoBoost-10">+10</button>
+                <button id="buy-autoBoost-25">+25</button>
+                <button id="buy-autoBoost-max">MAX</button>
+              </div>
+            </div>
+
+            <!-- Passive -->
+            <div class="item">
+              <div class="item-header">
+                <div class="left">
+                  <strong>💤 Passive Income</strong>
+                  <small>+2 per second</small>
+                </div>
+                <div class="right">
+                  <span class="lvl">Lv.<span id="passive-lvl">0</span></span>
+                  <span class="cost"><span id="passive-cost">250</span></span>
+                </div>
+              </div>
+              <div class="buy-buttons">
+                <button id="buy-passive">+1</button>
+                <button id="buy-passive-5">+5</button>
+                <button id="buy-passive-10">+10</button>
+                <button id="buy-passive-25">+25</button>
+                <button id="buy-passive-max">MAX</button>
+              </div>
+            </div>
+
+            <!-- Lucky -->
+            <div class="item">
+              <div class="item-header">
+                <div class="left">
+                  <strong>🍀 Lucky Find</strong>
+                  <small>+3% find rate</small>
+                </div>
+                <div class="right">
+                  <span class="lvl">Lv.<span id="lucky-lvl">0</span></span>
+                  <span class="cost"><span id="lucky-cost">500</span></span>
+                </div>
+              </div>
+              <div class="buy-buttons">
+                <button id="buy-lucky">+1</button>
+                <button id="buy-lucky-5">+5</button>
+                <button id="buy-lucky-10">+10</button>
+                <button id="buy-lucky-25">+25</button>
+                <button id="buy-lucky-max">MAX</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rebirth -->
+          <div class="panel small">
+            <h3>🔄 Rebirth</h3>
+            <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 12px;">
+              Reset progress for a permanent +0.5x multiplier. Requires 10,000 points.
+            </p>
+            <button id="rebirth-btn" disabled>Rebirth (+0.5x) - Need 10,000 more</button>
+          </div>
+        </div>
+
+        <!-- Potions Tab -->
+        <div id="tab-potions" class="tab-content">
+          <div class="panel">
+            <h3>🧪 Potions</h3>
+            <p class="potion-intro">Use potions for temporary boosts. Earn potions by leveling up!</p>
+            
+            <div class="potion-grid">
+              <div class="potion">
+                <span class="potion-icon">⚡</span>
+                <span class="name">2x Power</span>
+                <span class="desc">30 seconds</span>
+                <span class="count">x<span id="potion-2x">0</span></span>
+                <button id="use-2x">Use</button>
+              </div>
+              
+              <div class="potion">
+                <span class="potion-icon">🤖</span>
+                <span class="name">Auto Click</span>
+                <span class="desc">20 seconds</span>
+                <span class="count">x<span id="potion-auto">0</span></span>
+                <button id="use-auto">Use</button>
+              </div>
+              
+              <div class="potion">
+                <span class="potion-icon">🚀</span>
+                <span class="name">Speed</span>
+                <span class="desc">3x for 15s</span>
+                <span class="count">x<span id="potion-speed">0</span></span>
+                <button id="use-speed">Use</button>
+              </div>
+              
+              <div class="potion">
+                <span class="potion-icon">🔮</span>
+                <span class="name">Mini Boost</span>
+                <span class="desc">1.5x for 45s</span>
+                <span class="count">x<span id="potion-mini">0</span></span>
+                <button id="use-mini">Use</button>
+              </div>
+              
+              <div class="potion">
+                <span class="potion-icon">🔍</span>
+                <span class="name">Finder</span>
+                <span class="desc">2x finds 60s</span>
+                <span class="count">x<span id="potion-finder">0</span></span>
+                <button id="use-finder">Use</button>
+              </div>
+              
+              <div class="potion">
+                <span class="potion-icon">🛡️</span>
+                <span class="name">Shield</span>
+                <span class="desc">Keep 10% on rebirth</span>
+                <span class="count">x<span id="potion-shield">0</span></span>
+                <button id="use-shield">Use</button>
+              </div>
+              
+              <div class="potion">
+                <span class="potion-icon">📈</span>
+                <span class="name">EXP Boost</span>
+                <span class="desc">2x EXP 60s</span>
+                <span class="count">x<span id="potion-exp">0</span></span>
+                <button id="use-exp">Use</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel small">
+            <h3>✨ Active Effects</h3>
+            <ul id="active-effects" class="active-list">
+              <li style="color:var(--muted)">None</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Brewing Tab -->
+        <div id="tab-brewing" class="tab-content">
+          <div class="panel">
+            <h3>⚗️ Potion Brewing</h3>
+            <p class="brewing-intro">Combine finds to create powerful potions!</p>
+            <div id="brewing-recipes" class="brewing-grid">
+              <!-- Recipes rendered by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Inventory Tab -->
+        <div id="tab-inventory" class="tab-content">
+          <div class="panel">
+            <h3>🎒 Inventory - Finds</h3>
+            <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 15px;">
+              Collect items while clicking! Use them for brewing potions.
+            </p>
+            <div class="finds-grid">
+              <div class="find-item">
+                <span class="find-icon">🪙</span>
+                <span class="find-name">Coin</span>
+                <span id="find-coin" class="find-count">0</span>
+              </div>
+              <div class="find-item">
+                <span class="find-icon">⭐</span>
+                <span class="find-name">Small Star</span>
+                <span id="find-small" class="find-count">0</span>
+              </div>
+              <div class="find-item">
+                <span class="find-icon">🌟</span>
+                <span class="find-name">Big Star</span>
+                <span id="find-big" class="find-count">0</span>
+              </div>
+              <div class="find-item">
+                <span class="find-icon">💎</span>
+                <span class="find-name">Gem</span>
+                <span id="find-gem" class="find-count">0</span>
+              </div>
+              <div class="find-item">
+                <span class="find-icon">🔮</span>
+                <span class="find-name">Rune</span>
+                <span id="find-rune" class="find-count">0</span>
+              </div>
+              <div class="find-item">
+                <span class="find-icon">📜</span>
+                <span class="find-name">Scroll</span>
+                <span id="find-scroll" class="find-count">0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Leaderboard Tab -->
+        <div id="tab-leaderboard" class="tab-content">
+          <div class="panel">
+            <h3>🏆 Leaderboard</h3>
+            
+            <!-- Warning for players without custom name -->
+            <div id="leaderboard-warning" class="leaderboard-warning">
+              <span>⚠️</span>
+              <p>Set a custom name in your profile to submit scores!</p>
+            </div>
+            
+            <!-- Leaderboard tabs -->
+            <div class="leaderboard-tabs">
+              <button class="lb-tab-btn active" data-lb="points">💰 Points</button>
+              <button class="lb-tab-btn" data-lb="clicks">👆 Clicks</button>
+              <button class="lb-tab-btn" data-lb="level">⭐ Level</button>
+              <button class="lb-tab-btn" data-lb="rebirths">🔄 Rebirths</button>
+            </div>
+            
+            <!-- Leaderboard content -->
+            <div class="leaderboard-content">
+              <!-- Points leaderboard -->
+              <div id="lb-points" class="lb-board active">
+                <div class="lb-header">
+                  <span>Rank</span>
+                  <span>Player</span>
+                  <span>Points</span>
+                </div>
+                <div id="lb-entries-points" class="lb-entries">
+                  <div class="lb-empty">No entries yet. Be the first! 🏆</div>
+                </div>
+              </div>
+              
+              <!-- Clicks leaderboard -->
+              <div id="lb-clicks" class="lb-board">
+                <div class="lb-header">
+                  <span>Rank</span>
+                  <span>Player</span>
+                  <span>Clicks</span>
+                </div>
+                <div id="lb-entries-clicks" class="lb-entries">
+                  <div class="lb-empty">No entries yet. Be the first! 🏆</div>
+                </div>
+              </div>
+              
+              <!-- Level leaderboard -->
+              <div id="lb-level" class="lb-board">
+                <div class="lb-header">
+                  <span>Rank</span>
+                  <span>Player</span>
+                  <span>Level</span>
+                </div>
+                <div id="lb-entries-level" class="lb-entries">
+                  <div class="lb-empty">No entries yet. Be the first! 🏆</div>
+                </div>
+              </div>
+              
+              <!-- Rebirths leaderboard -->
+              <div id="lb-rebirths" class="lb-board">
+                <div class="lb-header">
+                  <span>Rank</span>
+                  <span>Player</span>
+                  <span>Rebirths</span>
+                </div>
+                <div id="lb-entries-rebirths" class="lb-entries">
+                  <div class="lb-empty">No entries yet. Be the first! 🏆</div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Actions -->
+            <div class="leaderboard-actions">
+              <button id="lb-submit" class="lb-submit-btn" disabled>📤 Submit Score</button>
+              <button id="lb-refresh" class="lb-refresh-btn">🔄 Refresh</button>
+            </div>
+            
+            <!-- Your stats -->
+            <div class="lb-your-stats">
+              <h4>📊 Your Stats</h4>
+              <div class="lb-your-stats-grid">
+                <div class="lb-stat">
+                  <span class="lb-stat-label">Points</span>
+                  <span id="lb-your-points" class="lb-stat-value">0</span>
+                </div>
+                <div class="lb-stat">
+                  <span class="lb-stat-label">Clicks</span>
+                  <span id="lb-your-clicks" class="lb-stat-value">0</span>
+                </div>
+                <div class="lb-stat">
+                  <span class="lb-stat-label">Level</span>
+                  <span id="lb-your-level" class="lb-stat-value">1</span>
+                </div>
+                <div class="lb-stat">
+                  <span class="lb-stat-label">Rebirths</span>
+                  <span id="lb-your-rebirths" class="lb-stat-value">0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+          <button id="reset">🗑️ Reset All Progress</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Profile Modal -->
+  <div id="profile-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>👤 Edit Profile</h2>
+        <button id="profile-modal-close" class="modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="profile-edit-section">
+          <label for="profile-name-input">Display Name</label>
+          <input type="text" id="profile-name-input" placeholder="Enter your name..." maxlength="20">
+        </div>
+        <div class="profile-edit-section">
+          <label>Choose Icon</label>
+          <div id="profile-icon-grid" class="profile-icon-grid">
+            <!-- Icons rendered by JS -->
+          </div>
+        </div>
+        <button id="profile-save-btn" class="profile-save-btn">💾 Save Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Panel -->
+  <div id="admin-panel" class="hidden">
+    <div class="admin-header">
+      <h2>🔧 Admin Panel</h2>
+      <button id="admin-close" class="admin-close-btn">✕</button>
+    </div>
+    
+    <div class="admin-tabs">
+      <button class="admin-tab-btn active" data-tab="resources">💰 Resources</button>
+      <button class="admin-tab-btn" data-tab="upgrades">⬆️ Upgrades</button>
+      <button class="admin-tab-btn" data-tab="potions">🧪 Potions</button>
+      <button class="admin-tab-btn" data-tab="finds">🎒 Finds</button>
+      <button class="admin-tab-btn" data-tab="effects">✨ Effects</button>
+      <button class="admin-tab-btn" data-tab="leaderboard">🏆 Leaderboard</button>
+      <button class="admin-tab-btn" data-tab="visits">📡 Visits</button>
+      <button class="admin-tab-btn" data-tab="presets">📋 Presets</button>
+      <button class="admin-tab-btn" data-tab="debug">🐛 Debug</button>
+      <button class="admin-tab-btn" data-tab="danger">⚠️ Danger</button>
+    </div>
+    
+    <div class="admin-state-display">
+      <div class="admin-state-grid">
+        <div>Points: <strong id="admin-state-points">0</strong></div>
+        <div>Level: <strong id="admin-state-level">1</strong></div>
+        <div>Rebirths: <strong id="admin-state-rebirths">0</strong></div>
+        <div>Mult: <strong id="admin-state-mult">1x</strong></div>
+        <div>PPS: <strong id="admin-state-pps">0</strong></div>
+        <div>Click: <strong id="admin-state-click">1</strong></div>
+      </div>
+    </div>
+    
+    <!-- Resources Tab -->
+    <div class="admin-tab-content active" data-content="resources">
+      <h3>💰 Resource Controls</h3>
+      
+      <div class="admin-group">
+        <label>Points</label>
+        <input type="number" id="admin-points-input" value="10000" min="0">
+        <div class="admin-btn-row">
+          <button id="admin-add-points">➕ Add</button>
+          <button id="admin-set-points">📝 Set</button>
+          <button id="admin-sub-points">➖ Subtract</button>
+        </div>
+      </div>
+      
+      <div class="admin-group">
+        <label>Level</label>
+        <input type="number" id="admin-level-input" value="1" min="1">
+        <div class="admin-btn-row">
+          <button id="admin-add-level">➕ Add</button>
+          <button id="admin-set-level">📝 Set</button>
+        </div>
+      </div>
+      
+      <div class="admin-group">
+        <label>Rebirths</label>
+        <input type="number" id="admin-rebirth-input" value="1" min="0">
+        <div class="admin-btn-row">
+          <button id="admin-add-rebirth">➕ Add</button>
+          <button id="admin-set-rebirth">📝 Set</button>
+        </div>
+      </div>
+      
+      <div class="admin-group">
+        <label>Rebirth Multiplier</label>
+        <input type="number" id="admin-mult-input" value="1" min="1" step="0.5">
+        <div class="admin-btn-row">
+          <button id="admin-set-mult">📝 Set Multiplier</button>
+        </div>
+      </div>
+
+      <div class="admin-group">
+        <label>Wave</label>
+        <input type="number" id="admin-wave-number" value="1" min="1">
+        <input type="number" id="admin-wave-progress" value="0" min="0">
+        <div class="admin-btn-row">
+          <button id="admin-add-wave">➕ Add</button>
+          <button id="admin-set-wave">📝 Set</button>
+          <button id="admin-reset-wave">🔄 Reset</button>
+        </div>
+        <div class="admin-btn-row">
+          <button id="admin-start-boss">👹 Start Boss</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Upgrades Tab -->
+    <div class="admin-tab-content" data-content="upgrades">
+      <h3>⬆️ Upgrade Controls</h3>
+      
+      <div id="admin-upgrades-display" class="admin-display-grid"></div>
+      
+      <div class="admin-group">
+        <label>Select Upgrade</label>
+        <select id="admin-upgrade-select">
+          <option value="click">Click Power</option>
+          <option value="boost">Boost</option>
+          <option value="combo">Combo</option>
+          <option value="multiplier">Multiplier</option>
+          <option value="crit">Crit Chance</option>
+          <option value="critDamage">Crit Damage</option>
+          <option value="auto">Auto Clicker</option>
+          <option value="autoBoost">Auto Boost</option>
+          <option value="passive">Passive</option>
+          <option value="lucky">Lucky</option>
+        </select>
+        <input type="number" id="admin-upgrade-amount" value="10" min="0">
+        <div class="admin-btn-row">
+          <button id="admin-add-upgrade">➕ Add</button>
+          <button id="admin-set-upgrade">📝 Set</button>
+          <button id="admin-max-upgrade">🔝 Max</button>
+        </div>
+      </div>
+      
+      <div class="admin-btn-row">
+        <button id="admin-max-all-upgrades">🔝 Max All</button>
+        <button id="admin-reset-upgrades">🗑️ Reset All</button>
+      </div>
+    </div>
+    
+    <!-- Potions Tab -->
+    <div class="admin-tab-content" data-content="potions">
+      <h3>🧪 Potion Controls</h3>
+      
+      <h4 style="margin: 10px 0 5px; font-size: 12px;">Basic Potions</h4>
+      <div id="admin-potions-display" class="admin-display-grid"></div>
+      
+      <h4 style="margin: 10px 0 5px; font-size: 12px;">Brewed Potions</h4>
+      <div id="admin-brewed-display" class="admin-display-grid"></div>
+      
+      <div class="admin-group">
+        <label>Select Potion</label>
+        <select id="admin-potion-select">
+          <optgroup label="Basic Potions">
+            <option value="2x">2x Power</option>
+            <option value="auto">Auto Click</option>
+            <option value="speed">Speed</option>
+            <option value="mini">Mini Boost</option>
+            <option value="finder">Finder</option>
+            <option value="shield">Shield</option>
+            <option value="exp">EXP Boost</option>
+          </optgroup>
+          <optgroup label="Brewed Potions">
+            <option value="mega">Mega Boost</option>
+            <option value="golden">Golden Touch</option>
+            <option value="lucky">Lucky Charm</option>
+            <option value="frenzy">Click Frenzy</option>
+            <option value="wealth">Wealth Surge</option>
+            <option value="ultimate">Ultimate Power</option>
+            <option value="critical">Critical Master</option>
+            <option value="multiclick">Multi-Click</option>
+            <option value="treasure">Treasure Hunter</option>
+          </optgroup>
+        </select>
+        <input type="number" id="admin-potion-amount" value="10" min="0">
+        <div class="admin-btn-row">
+          <button id="admin-add-potion">➕ Add</button>
+          <button id="admin-use-potion">🧪 Use</button>
+        </div>
+      </div>
+      
+      <div class="admin-btn-row">
+        <button id="admin-give-all-potions">🎁 Give All +10</button>
+        <button id="admin-clear-potions">🗑️ Clear All</button>
+      </div>
+    </div>
+    
+    <!-- Finds Tab -->
+    <div class="admin-tab-content" data-content="finds">
+      <h3>🎒 Find Controls</h3>
+      
+      <div id="admin-finds-display" class="admin-display-grid"></div>
+      
+      <div class="admin-group">
+        <label>Select Find Type</label>
+        <select id="admin-find-select">
+          <option value="coin">🪙 Coin</option>
+          <option value="small">⭐ Small Star</option>
+          <option value="big">🌟 Big Star</option>
+          <option value="gem">💎 Gem</option>
+          <option value="rune">🔮 Rune</option>
+          <option value="scroll">📜 Scroll</option>
+        </select>
+        <input type="number" id="admin-find-amount" value="10" min="0">
+        <div class="admin-btn-row">
+          <button id="admin-add-find">➕ Add</button>
+          <button id="admin-set-find">📝 Set</button>
+        </div>
+      </div>
+      
+      <div class="admin-btn-row">
+        <button id="admin-give-all-finds">🎁 Give All +100</button>
+        <button id="admin-clear-finds">🗑️ Clear All</button>
+      </div>
+    </div>
+    
+    <!-- Effects Tab -->
+    <div class="admin-tab-content" data-content="effects">
+      <h3>✨ Effect Controls</h3>
+      
+      <h4 style="margin: 0 0 10px; font-size: 12px;">Active Effects</h4>
+      <div id="admin-effects-list" class="admin-effects-list">
+        <div class="admin-no-effects">No active effects</div>
+      </div>
+      
+      <div class="admin-group">
+        <label>Select Effect</label>
+        <select id="admin-effect-select">
+          <optgroup label="Basic Effects">
+            <option value="2x">2x Power</option>
+            <option value="auto">Auto Click</option>
+            <option value="speed">Speed</option>
+            <option value="mini">Mini Boost</option>
+            <option value="finder">Finder</option>
+            <option value="exp">EXP Boost</option>
+          </optgroup>
+          <optgroup label="Brewed Effects">
+            <option value="mega">Mega Boost</option>
+            <option value="golden">Golden Touch</option>
+            <option value="lucky">Lucky Charm</option>
+            <option value="frenzy">Click Frenzy</option>
+            <option value="wealth">Wealth Surge</option>
+            <option value="ultimate">Ultimate Power</option>
+            <option value="critical">Critical Master</option>
+            <option value="multiclick">Multi-Click</option>
+            <option value="treasure">Treasure Hunter</option>
+          </optgroup>
+        </select>
+        <input type="number" id="admin-effect-duration" value="60" min="1" placeholder="Duration (seconds)">
+        <div class="admin-btn-row">
+          <button id="admin-activate-effect">⚡ Activate</button>
+          <button id="admin-activate-permanent">♾️ Permanent</button>
+        </div>
+      </div>
+      
+      <div class="admin-btn-row">
+        <button id="admin-extend-effects">⏱️ +60s All</button>
+        <button id="admin-clear-effects">🗑️ Clear All</button>
+      </div>
+      
+      <h4 style="margin: 15px 0 10px; font-size: 12px;">Admin Autoclicker</h4>
+      <div class="admin-group">
+        <input type="number" id="admin-autoclicker-cps" value="100" min="1" max="1000" placeholder="Clicks per second">
+        <div class="admin-btn-row">
+          <button id="admin-autoclicker-start">▶️ Start</button>
+          <button id="admin-autoclicker-stop">⏹️ Stop</button>
+        </div>
+        <p id="admin-autoclicker-status" style="font-size: 11px; color: var(--muted); margin-top: 8px;">Autoclicker: OFF</p>
+      </div>
+    </div>
+    
+    <!-- Leaderboard Tab (NEW) -->
+    <div class="admin-tab-content" data-content="leaderboard">
+      <h3>🏆 Leaderboard Management</h3>
+      
+      <div class="admin-group">
+        <label>Remove by Device ID</label>
+        <input type="text" id="admin-player-id" placeholder="device_1234567890_abc123">
+      </div>
+      
+      <div class="admin-group">
+        <label>Remove by Player Name</label>
+        <input type="text" id="admin-player-name" placeholder="Player name (exact match)">
+        <div class="admin-btn-row">
+          <button id="admin-remove-player">🗑️ Remove Player</button>
+        </div>
+      </div>
+      
+      <div class="admin-group">
+        <label>Clear Specific Board</label>
+        <select id="admin-board-select">
+          <option value="points">💰 Points</option>
+          <option value="clicks">👆 Clicks</option>
+          <option value="level">⭐ Level</option>
+          <option value="rebirths">🔄 Rebirths</option>
+        </select>
+        <div class="admin-btn-row">
+          <button id="admin-clear-board">🗑️ Clear Board</button>
+        </div>
+      </div>
+      
+      <div class="admin-btn-row">
+        <button id="admin-clear-all-boards" class="reset-hard">☠️ Clear ALL Leaderboards</button>
+        <button id="admin-refresh-leaderboard">🔄 Refresh</button>
+      </div>
+      
+      <h4 style="margin: 15px 0 10px; font-size: 12px;">All Entries (click 🗑️ to remove)</h4>
+      <div id="admin-leaderboard-entries" class="admin-lb-container">
+        <div class="admin-no-effects">No leaderboard entries</div>
+      </div>
+    </div>
+    
+    <!-- Visits Tab -->
+    <div class="admin-tab-content" data-content="visits">
+      <h3>📡 Visit Log</h3>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">Shows recent visitors (device id, IP, user agent and timestamp). Stored locally in browser localStorage.</p>
+
+      <div class="admin-btn-row" style="margin-bottom:10px;">
+        <button id="admin-refresh-visits">🔄 Refresh</button>
+        <button id="admin-clear-visits" class="reset-hard">🗑️ Clear Visits</button>
+      </div>
+
+      <div id="admin-visit-entries" class="admin-lb-container" style="max-height:260px; overflow:auto;">
+        <div class="admin-no-effects">No visit entries</div>
+      </div>
+    </div>
+    
+    <!-- Presets Tab -->
+    <div class="admin-tab-content" data-content="presets">
+      <h3>📋 Quick Presets</h3>
+      
+      <div class="admin-presets-grid">
+        <button id="preset-starter" class="preset-btn starter">
+          <span class="preset-icon">🌱</span>
+          <span class="preset-name">Starter</span>
+          <span class="preset-desc">1K points, Lv.5</span>
+        </button>
+        <button id="preset-midgame" class="preset-btn midgame">
+          <span class="preset-icon">⚔️</span>
+          <span class="preset-name">Mid-Game</span>
+          <span class="preset-desc">50K, Lv.25, 3 rebirths</span>
+        </button>
+        <button id="preset-endgame" class="preset-btn endgame">
+          <span class="preset-icon">👑</span>
+          <span class="preset-name">End-Game</span>
+          <span class="preset-desc">1B, Lv.100, 20 rebirths</span>
+        </button>
+        <button id="preset-godmode" class="preset-btn godmode">
+          <span class="preset-icon">⚡</span>
+          <span class="preset-name">God Mode</span>
+          <span class="preset-desc">Max everything</span>
+        </button>
+        <button id="preset-testing" class="preset-btn testing">
+          <span class="preset-icon">🧪</span>
+          <span class="preset-name">Testing</span>
+          <span class="preset-desc">Balanced for testing</span>
+        </button>
+      </div>
+      
+      <h3 style="margin-top: 20px;">📤 Export / Import</h3>
+      <div class="admin-group">
+        <textarea id="admin-preset-json" placeholder="JSON data..."></textarea>
+        <div class="admin-btn-row">
+          <button id="admin-export-preset">📤 Export</button>
+          <button id="admin-import-preset">📥 Import</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Debug Tab -->
+    <div class="admin-tab-content" data-content="debug">
+      <h3>🐛 Debug Tools</h3>
+      
+      <div class="admin-group">
+        <label>Simulate Offline Time (minutes)</label>
+        <input type="number" id="admin-offline-time" value="60" min="1">
+        <div class="admin-btn-row">
+          <button id="admin-simulate-offline">⏩ Simulate</button>
+        </div>
+      </div>
+      
+      <div class="admin-btn-row">
+        <button id="admin-refresh-state">🔄 Refresh Display</button>
+        <button id="admin-copy-state">📋 Copy State</button>
+      </div>
+      
+      <div class="admin-btn-row">
+        <button id="admin-force-save">💾 Force Save</button>
+        <button id="admin-force-load">📂 Force Load</button>
+        <button id="admin-clear-save">🗑️ Clear Save</button>
+      </div>
+      
+      <div class="admin-btn-row">
+        <button id="admin-dump-state">📋 Dump to Console</button>
+      </div>
+      
+      <h4 style="margin: 15px 0 10px; font-size: 12px;">Raw State</h4>
+      <textarea id="admin-raw-state" readonly style="height: 150px; font-size: 10px;"></textarea>
+    </div>
+    
+    <!-- Danger Tab -->
+    <div class="admin-tab-content" data-content="danger">
+      <h3>⚠️ Danger Zone</h3>
+      <p style="font-size: 12px; color: #e74c3c; margin-bottom: 15px;">
+        These actions can significantly affect game progress!
+      </p>
+      
+      <div class="admin-btn-row">
+        <button id="admin-soft-reset" class="reset-soft">🔄 Soft Reset</button>
+      </div>
+      <p style="font-size: 11px; color: var(--muted); margin: 5px 0 15px;">
+        Resets points and level, keeps upgrades
+      </p>
+      
+      <div class="admin-btn-row">
+        <button id="admin-hard-reset" class="reset-hard">💥 Hard Reset</button>
+      </div>
+      <p style="font-size: 11px; color: var(--muted); margin: 5px 0 15px;">
+        Resets everything except rebirths
+      </p>
+      
+      <div class="admin-btn-row">
+        <button id="admin-full-reset" class="reset-full">☠️ Full Reset</button>
+      </div>
+      <p style="font-size: 11px; color: var(--muted); margin: 5px 0 15px;">
+        Deletes ALL data permanently
+      </p>
+      
+      <div class="admin-btn-row" style="margin-top: 20px;">
+        <button id="admin-unlock-all">🔓 Unlock Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
